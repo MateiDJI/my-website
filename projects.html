@@ -2,34 +2,33 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title data-ro="Proiecte - MateiDJI" data-de="Projekte - MateiDJI">Projects - MateiDJI</title>
     <link rel="stylesheet" href="style.css">
+    <script src="lang.js" defer></script>
 </head>
 <body>
+
     <header>
-        <h1>My Projects</h1>
+        <h1 data-ro="Proiectele mele" data-de="Meine Projekte">My Projects</h1>
         <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="hobbies.html">Hobbies</a></li>
-                <li><a href="projects.html" class="active">Projects</a></li>
-            </ul>
+            <a href="index.html" data-ro="Acasă" data-de="Startseite">Home</a>
+            <a href="hobbies.html" data-ro="Hobby-uri" data-de="Hobbys">Hobbies</a>
+            <a href="projects.html" class="active" data-ro="Proiecte" data-de="Projekte">Projects</a>
         </nav>
+        <div class="lang-switch" role="group" aria-label="Language" translate="no">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="ro" aria-pressed="false">RO</button>
+            <button type="button" data-lang="de" aria-pressed="false">DE</button>
+        </div>
     </header>
 
-    <section class="project-container">
-        <div class="project">
-            <h2>Hobby Video Project</h2>
-            <p>În acest captivant videoclip, membrii echipei noastre își prezintă pasiunile și hobby-urile care îi definesc în afara mediului profesional...</p>
-            <a href="video_project.html">View Project</a>
-        </div>
+    <main>
+    </main>
 
-        <div class="project">
-            <h2>Tinkercad 3D Model</h2>
-            <p>Acesta este un model 3D al invenției mele. Un suport pentru biciclete pentru cartușe de CO2 + un tub cameră de rezervă...</p>
-            <a href="tinkercad.html">View Project</a>
-        </div>
-    </section>
+    <footer>
+        <p>&copy; <span class="year">2026</span> MateiDJI</p>
+    </footer>
+
 </body>
 </html>

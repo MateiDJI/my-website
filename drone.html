@@ -2,48 +2,53 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Drone Flying</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title data-ro="Pilotaj de drone - MateiDJI" data-de="Drohnenfliegen - MateiDJI">Drone Flying - MateiDJI</title>
     <link rel="stylesheet" href="style.css">
+    <script src="lang.js" defer></script>
 </head>
 <body>
+
     <header>
-        <h1>Drone Flying</h1>
+        <h1 data-ro="Pilotaj de drone" data-de="Drohnenfliegen">Drone Flying</h1>
         <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="hobbies.html">Hobbies</a></li>
-                <li><a href="projects.html">Projects</a></li>
-            </ul>
+            <a href="index.html" data-ro="Acasă" data-de="Startseite">Home</a>
+            <a href="hobbies.html" class="active" data-ro="Hobby-uri" data-de="Hobbys">Hobbies</a>
+            <a href="projects.html" data-ro="Proiecte" data-de="Projekte">Projects</a>
         </nav>
+        <div class="lang-switch" role="group" aria-label="Language" translate="no">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="ro" aria-pressed="false">RO</button>
+            <button type="button" data-lang="de" aria-pressed="false">DE</button>
+        </div>
     </header>
 
-    <section class="hobby-container">
-        <h2>Why I Love Flying Drones</h2>
-        <p>Flying drones is one of my favorite hobbies because it allows me to capture **breathtaking aerial footage** and explore places from a completely different perspective. I enjoy flying both for fun and to improve my piloting skills.</p>
+    <main>
+        <section>
+            <h2 data-ro="De ce îmi place să pilotez drone" data-de="Warum ich gern Drohnen fliege">Why I Love Flying Drones</h2>
+            <p data-ro="Pilotajul de drone este unul dintre hobby-urile mele preferate, pentru că îmi permite să surprind &lt;b&gt;imagini aeriene spectaculoase&lt;/b&gt; și să explorez locuri dintr-o perspectivă complet diferită. Îmi place să zbor atât de plăcere, cât și ca să devin un pilot mai bun." data-de="Drohnenfliegen ist eines meiner liebsten Hobbys, weil ich damit &lt;b&gt;atemberaubende Luftaufnahmen&lt;/b&gt; machen und Orte aus einer ganz anderen Perspektive entdecken kann. Ich fliege zum Spaß und um mein Können als Pilot zu verbessern.">Flying drones is one of my favorite hobbies because it allows me to capture <b>breathtaking aerial footage</b> and explore places from a completely different perspective. I enjoy flying both for fun and to improve my piloting skills.</p>
+            <h2 data-ro="Drona mea: DJI Air 3 Fly More Combo" data-de="Meine Drohne: DJI Air 3 Fly More Combo">My Drone: DJI Air 3 Fly More Combo</h2>
+            <p data-ro="În prezent zbor cu &lt;b&gt;DJI Air 3&lt;/b&gt; în pachetul &lt;b&gt;Fly More Combo&lt;/b&gt;, care include baterii suplimentare, un hub de încărcare și filtre ND. Drona este perfectă atât pentru &lt;b&gt;cadre cinematice, cât și pentru manevre avansate&lt;/b&gt;, datorită sistemului cu două camere și autonomiei mari de zbor." data-de="Zurzeit fliege ich die &lt;b&gt;DJI Air 3&lt;/b&gt; im &lt;b&gt;Fly More Combo&lt;/b&gt; mit zusätzlichen Akkus, Ladehub und ND-Filtern. Dank des Dual-Kamerasystems und der langen Flugzeit eignet sie sich perfekt für &lt;b&gt;filmische Aufnahmen und anspruchsvolle Manöver&lt;/b&gt;.">I currently fly the <b>DJI Air 3</b> with the <b>Fly More Combo</b>, which includes additional batteries, a charging hub, and ND filters. This drone is perfect for both <b>cinematic shots and advanced maneuvering</b>, thanks to its dual-camera system and long flight time.</p>
+            <h2 data-ro="Specificațiile dronei" data-de="Technische Daten">Drone Specifications</h2>
+            <ul>
+                <li data-ro="&lt;b&gt;Sistem cu două camere&lt;/b&gt; (wide și teleobiectiv 3x)" data-de="&lt;b&gt;Dual-Kamerasystem&lt;/b&gt; (Weitwinkel und 3x-Tele)"><b>Dual-camera system</b> (Wide-angle &amp; 3x telephoto)</li>
+                <li data-ro="&lt;b&gt;Timp maxim de zbor de 46 de minute&lt;/b&gt;" data-de="&lt;b&gt;Maximal 46 Minuten Flugzeit&lt;/b&gt;"><b>46-minute max flight time</b></li>
+                <li data-ro="&lt;b&gt;Transmisie O4&lt;/b&gt; cu &lt;b&gt;rază de 20 km&lt;/b&gt;" data-de="&lt;b&gt;O4-Übertragung&lt;/b&gt; mit &lt;b&gt;20 km Reichweite&lt;/b&gt;"><b>O4 Transmission</b> for <b>20km range</b></li>
+                <li data-ro="&lt;b&gt;Filmare 4K/60FPS HDR&lt;/b&gt;" data-de="&lt;b&gt;4K/60FPS HDR-Videoaufnahme&lt;/b&gt;"><b>4K/60FPS HDR video recording</b></li>
+                <li data-ro="&lt;b&gt;Detectare a obstacolelor la 360°&lt;/b&gt; pentru zbor mai sigur" data-de="&lt;b&gt;360°-Hinderniserkennung&lt;/b&gt; für sichereres Fliegen"><b>360° obstacle sensing</b> for safer flying</li>
+            </ul>
+            <h2 data-ro="De ce am ales DJI Air 3" data-de="Warum ich die DJI Air 3 gewählt habe">Why I Chose the DJI Air 3</h2>
+            <p data-ro="DJI Air 3 este &lt;b&gt;echilibrul perfect între performanță și portabilitate&lt;/b&gt;. Oferă video de înaltă calitate, moduri inteligente de zbor și o baterie care ține mult, fiind ideală atât pentru pasionați, cât și pentru profesioniști." data-de="Die DJI Air 3 ist &lt;b&gt;die perfekte Balance zwischen Leistung und Mobilität&lt;/b&gt;. Sie bietet hochwertige Videos, intelligente Flugmodi und eine lange Akkulaufzeit und ist damit ideal für Hobbypiloten und Profis.">The DJI Air 3 is <b>the perfect balance between performance and portability</b>. It offers high-quality video, smart flying modes, and a long battery life, making it ideal for hobbyists and professionals alike.</p>
+            <h2 data-ro="Fotografie cu drona mea" data-de="Foto meiner Drohne">Photo of My Drone</h2>
+            <img src="drone.jpg" alt="DJI Air 3 Drone" class="hobby-image">
+            <h2 data-ro="Află mai multe" data-de="Mehr erfahren">Learn More</h2>
+            <p><a href="https://www.dji.com/air-3" target="_blank" rel="noopener" class="hyperlink" data-ro="Pagina oficială DJI Air 3" data-de="Offizielle DJI Air 3 Seite">DJI Air 3 Official Page</a></p>
+        </section>
+    </main>
 
-        <h2>My Drone: DJI Air 3 Fly More Combo</h2>
-        <p>I currently fly the **DJI Air 3** with the **Fly More Combo**, which includes additional batteries, a charging hub, and ND filters. This drone is perfect for both **cinematic shots and advanced maneuvering**, thanks to its dual-camera system and long flight time.</p>
+    <footer>
+        <p>&copy; <span class="year">2026</span> MateiDJI</p>
+    </footer>
 
-        <h2>Drone Specifications</h2>
-        <ul>
-            <li>**Dual-camera system** (Wide-angle & 3x telephoto)</li>
-            <li>**46-minute max flight time**</li>
-            <li>**O4 Transmission** for **20km range**</li>
-            <li>**4K/60FPS HDR video recording**</li>
-            <li>**360° obstacle sensing** for safer flying</li>
-        </ul>
-
-        <h2>Why I Chose the DJI Air 3</h2>
-        <p>The DJI Air 3 is **the perfect balance between performance and portability**. It offers high-quality video, smart flying modes, and a long battery life, making it ideal for hobbyists and professionals alike.</p>
-
-        <h2>Photo of My Drone</h2>
-        <img src="drone.jpg" alt="DJI Air 3 Drone" class="hobby-image">
-
-        <h2>Learn More</h2>
-        <p>You can find more details about the **DJI Air 3** on the official DJI website:  
-            <a href="https://www.dji.com/air-3" target="_blank" class="hyperlink">DJI Air 3 Official Page</a>
-        </p>
-    </section>
 </body>
 </html>

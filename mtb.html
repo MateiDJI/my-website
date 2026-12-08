@@ -2,44 +2,85 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mountain Biking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title data-ro="Mountain Biking - MateiDJI" data-de="Mountainbiken - MateiDJI">Mountain Biking - MateiDJI</title>
     <link rel="stylesheet" href="style.css">
+    <script src="lang.js" defer></script>
 </head>
 <body>
+
     <header>
-        <h1>Mountain Biking</h1>
+        <h1 data-ro="Mountain Biking" data-de="Mountainbiken">Mountain Biking</h1>
         <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="hobbies.html">Hobbies</a></li>
-                <li><a href="projects.html">Projects</a></li>
-            </ul>
+            <a href="index.html" data-ro="Acasă" data-de="Startseite">Home</a>
+            <a href="hobbies.html" class="active" data-ro="Hobby-uri" data-de="Hobbys">Hobbies</a>
+            <a href="projects.html" data-ro="Proiecte" data-de="Projekte">Projects</a>
         </nav>
+        <div class="lang-switch" role="group" aria-label="Language" translate="no">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="ro" aria-pressed="false">RO</button>
+            <button type="button" data-lang="de" aria-pressed="false">DE</button>
+        </div>
     </header>
 
-    <section class="hobby-container">
-        <h2>My Mountain Bike: RockRider AM100S</h2>
-        <p>Mountain biking is one of my favorite outdoor activities. I ride the **RockRider AM100S**, a full-suspension MTB designed for tackling rough trails and technical terrains with ease.</p>
+    <main>
+        <section>
+            <h2 data-ro="Bicicletele mele" data-de="Meine Bikes">My bikes</h2>
+            <p data-ro="Am două biciclete. Rockrider AM100S este folosită acum mai mult pentru mersul prin oraș, iar Cube a devenit super enduro-ul meu pentru trasee, munte și pădure." data-de="Ich habe zwei Bikes. Das Rockrider AM100S nutze ich jetzt eher in der Stadt, und das Cube ist mein Super-Enduro für Trails, Berge und Wälder geworden.">I have two bikes. The Rockrider AM100S is now used more for urban riding, and the Cube has become my super enduro for the trails, mountains and forests.</p>
 
-        <h2>Features of the RockRider AM100S</h2>
-        <ul>
-            <li>Frame: **Lightweight aluminum full-suspension frame**</li>
-            <li>Suspension: **RockShox 150mm travel front fork & 140mm travel rear shock**</li>
-            <li>Drivetrain: **1x12-speed SRAM GX Eagle for smooth shifting**</li>
-            <li>Brakes: **Hydraulic disc brakes for reliable stopping power**</li>
-            <li>Wheels: **29-inch tubeless-ready wheels for better traction**</li>
-        </ul>
+            <div class="bike-photos">
+                <figure>
+                    <img src="mtb1.jpg" alt="Rockrider AM100S" width="1441" height="1080">
+                    <figcaption>Rockrider AM100S</figcaption>
+                </figure>
+                <figure>
+                    <img src="cube-one77.jpg" alt="Cube Stereo Hybrid ONE77 HPC TM 800">
+                    <figcaption>Cube Stereo Hybrid ONE77 HPC TM 800 (2026)</figcaption>
+                </figure>
+            </div>
 
-        <h2>Why I Love Mountain Biking</h2>
-        <p>Mountain biking allows me to explore nature, improve my endurance, and enjoy the thrill of riding challenging trails. The **RockRider AM100S** offers a smooth and responsive ride, making it perfect for both climbs and descents.</p>
+            <table class="specs">
+                <thead class="visually-hidden">
+                <tr><th scope="col">Rockrider AM100S</th><th scope="col" data-ro="Componentă" data-de="Bauteil">Component</th><th scope="col">Cube ONE77</th></tr>
+                </thead>
+                <tbody>
+                <tr><td data-ro="Aluminiu 6061 / 6013" data-de="Aluminium 6061 / 6013">6061 / 6013 aluminium</td><th scope="row" data-ro="Cadru" data-de="Rahmen">Frame</th><td data-ro="Carbon C:62 față, aluminiu 6061 T6 spate" data-de="C:62 Carbon vorne, Aluminium 6061 T6 hinten">C:62 carbon front, 6061 T6 aluminium rear</td></tr>
+                <tr><td>150 / 140 mm</td><th scope="row" data-ro="Cursă (față / spate)" data-de="Federweg (vorne / hinten)">Travel (front / rear)</th><td>170 / 170 mm</td></tr>
+                <tr><td>RockShox 35 Gold RL</td><th scope="row" data-ro="Furcă" data-de="Gabel">Fork</th><td>Fox 38 Float Performance GRIP</td></tr>
+                <tr><td>Manitou McLeod Air, 190×51</td><th scope="row" data-ro="Amortizor spate" data-de="Dämpfer">Rear shock</th><td>Fox Float X2 Performance, 230×65</td></tr>
+                <tr><td>29"</td><th scope="row" data-ro="Dimensiune roți" data-de="Laufradgröße">Wheel size</th><td data-ro="29&quot; față, 27,5&quot; spate" data-de="29&quot; vorne, 27,5&quot; hinten">29" front, 27.5" rear</td></tr>
+                <tr><td>Sun Ringlé Düroc 30</td><th scope="row" data-ro="Roți" data-de="Laufräder">Wheels</th><td>Newmen Beskar 30</td></tr>
+                <tr><td data-ro="Maxxis Assegai 2.5 WT (față), Minion DHR II 2.4 WT (spate), EXO Dual" data-de="Maxxis Assegai 2.5 WT (vorne), Minion DHR II 2.4 WT (hinten), EXO Dual">Maxxis Assegai 2.5 WT (front), Minion DHR II 2.4 WT (rear), EXO Dual</td><th scope="row" data-ro="Cauciucuri" data-de="Reifen">Tyres</th><td data-ro="Conti Argotal (față), Kryptotal (spate), 2.4&quot;" data-de="Conti Argotal (vorne), Kryptotal (hinten), 2.4&quot;">Conti Argotal (front), Kryptotal (rear), 2.4"</td></tr>
+                <tr><td>SRAM NX Eagle, 1×12</td><th scope="row" data-ro="Schimbător (manetă)" data-de="Schalthebel">Shifter</th><td>SRAM AXS Pod Controller</td></tr>
+                <tr><td>SRAM NX Eagle</td><th scope="row" data-ro="Schimbător spate" data-de="Schaltwerk">Rear derailleur</th><td>SRAM GX Eagle AXS Transmission</td></tr>
+                <tr><td>SRAM SX Eagle, 11–50T</td><th scope="row" data-ro="Casetă" data-de="Kassette">Cassette</th><td>SRAM XS-1275, 10–52T</td></tr>
+                <tr><td>SRAM NX Eagle, 30T</td><th scope="row" data-ro="Angrenaj" data-de="Kurbel">Crankset</th><td>ACID MTB Hybrid, 36T</td></tr>
+                <tr><td>SRAM Level T</td><th scope="row" data-ro="Frâne" data-de="Bremsen">Brakes</th><td>SRAM Maven Bronze</td></tr>
+                <tr><td>Shimano RT66, 203 / 203 mm</td><th scope="row" data-ro="Discuri (față / spate)" data-de="Bremsscheiben (vorne / hinten)">Rotors (front / rear)</th><td>200 / 200 mm</td></tr>
+                <tr><td data-ro="Telescopică, 31,6 mm" data-de="Variostütze, 31,6 mm">Dropper, 31.6 mm</td><th scope="row" data-ro="Tijă de șa" data-de="Sattelstütze">Seatpost</th><td data-ro="CUBE telescopică, 31,6 mm" data-de="CUBE Variostütze, 31,6 mm">CUBE dropper, 31.6 mm</td></tr>
+                </tbody>
+                <tbody>
+                <tr class="group"><th colspan="3" scope="colgroup" data-ro="Sistem e-bike" data-de="E-Bike-System">E-bike system</th></tr>
+                <tr><td data-ro="Nu are" data-de="Keiner">None</td><th scope="row" data-ro="Motor" data-de="Motor">Motor</th><td>Bosch Performance Line CX Gen 5, 120 Nm</td></tr>
+                <tr><td data-ro="Nu are" data-de="Keiner">None</td><th scope="row" data-ro="Baterie" data-de="Akku">Battery</th><td>Bosch PowerTube 800 Wh</td></tr>
+                <tr><td data-ro="Nu are" data-de="Keiner">None</td><th scope="row" data-ro="Ecran" data-de="Display">Display</th><td>Bosch Kiox 400C</td></tr>
+                <tr><td data-ro="Nu are" data-de="Keiner">None</td><th scope="row" data-ro="Telecomandă" data-de="Bedieneinheit">Remote</th><td>Bosch Mini Remote</td></tr>
+                <tr><td data-ro="Nu are" data-de="Keiner">None</td><th scope="row" data-ro="Încărcător" data-de="Ladegerät">Charger</th><td>Bosch 4A</td></tr>
+                </tbody>
+            </table>
+        </section>
 
-        <h2>Trail Adventures</h2>
-        <p>I've taken my **RockRider AM100S** on various trails, from forest singletracks to rocky descents. Each ride is a new adventure filled with excitement and challenges.</p>
-        <a href="https://www.decathlon.com/products/rockrider-am100s" target="_blank" class="hyperlink">Learn more about the RockRider AM100S</a>
+        <section>
+            <h2 data-ro="Bike park-uri" data-de="Bikeparks">Bike parks</h2>
+            <p data-ro="Îmi place mult să merg în bike park-uri, iar preferatul meu este Brava Park." data-de="Ich fahre sehr gern in Bikeparks, und mein Lieblingspark ist der Brava Park.">I love riding in bike parks, and my favorite one is Brava Park.</p>
+            <p data-ro="Îl poți vedea live:" data-de="Du kannst ihn dir live ansehen:">You can check it out live:</p>
+            <a href="https://webcamromania.ro/webcam-partii-de-schi/webcam-live-partia-bran-zanoaga/" target="_blank" rel="noopener" class="download-link" data-ro="Webcam live Brava Park" data-de="Live-Webcam Brava Park">Brava Park live webcam</a>
+        </section>
+    </main>
 
-        <h2>Mountain Bike Photo</h2>
-        <img src="mtb1.jpg" alt="RockRider AM100S Mountain Bike" class="hobby-image">
-    </section>
+    <footer>
+        <p>&copy; <span class="year">2026</span> MateiDJI</p>
+    </footer>
+
 </body>
 </html>

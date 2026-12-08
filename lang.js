@@ -4,11 +4,11 @@
     var items = document.querySelectorAll('[data-ro]');
     var buttons = document.querySelectorAll('.lang-switch button');
 
-    items.forEach(function (el) { el.dataset.en = el.textContent; });
+    items.forEach(function (el) { el.dataset.en = el.innerHTML; });
 
     function setLanguage(lang) {
         if (['en', 'ro', 'de'].indexOf(lang) === -1) lang = 'en';
-        items.forEach(function (el) { el.textContent = el.dataset[lang] || el.dataset.en; });
+        items.forEach(function (el) { el.innerHTML = el.dataset[lang] || el.dataset.en; });
         buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
         document.documentElement.lang = lang;
     }
@@ -23,6 +23,10 @@
             try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
         });
     });
+
+    // Footer for every page: edit this one line to change it everywhere. The year updates by itself.
+    var footerText = '\u00A9 ' + new Date().getFullYear() + ' MateiDJI';
+    document.querySelectorAll('footer p').forEach(function (el) { el.textContent = footerText; });
 
     // Some phones (for example in battery saver) block autoplay: start on first tap.
     var video = document.querySelector('.video-background');
