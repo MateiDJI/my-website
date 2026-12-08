@@ -1,102 +1,313 @@
+/* mateidji.com stylesheet
+   Contents: settings, base, header and menu, home video, page content,
+   hobby cards, galleries, projects, footer, larger screens */
 
-/* General Styling */
-body {
-    font-family: Arial, sans-serif;
-    background-color: #121212;
-    color: #FFFFFF;
-    margin: 0;
-    padding: 0;
+/* ---------- Settings ---------- */
+:root {
+    --bg: #101210;
+    --surface: #181b17;
+    --line: #2b3028;
+    --text: #ecede8;
+    --muted: #b4b8ac;
+    --accent: #a4b76b;          /* reed green */
+    --accent-strong: #bdd083;
+    --radius: 10px;
+    --gap: clamp(1rem, 3vw, 1.75rem);
+    --edge-left: max(1rem, env(safe-area-inset-left));
+    --edge-right: max(1rem, env(safe-area-inset-right));
+    color-scheme: dark;
 }
 
-/* 🔹 Video Background (Full Screen) */
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    line-height: 1.65;
+    overflow-wrap: break-word;
+}
+
+img, video, iframe { max-width: 100%; }
+img { display: block; height: auto; }
+
+h1, h2, h3, h4 { line-height: 1.2; margin: 2em 0 0.6em; text-wrap: balance; }
+h1 { font-size: clamp(1.75rem, 1.3rem + 2.2vw, 3rem); }
+h2 { font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.85rem); }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.05rem; color: var(--muted); }
+p, ul { margin: 0 0 1rem; }
+ul { padding-left: 1.25rem; }
+li { margin-bottom: 0.35rem; }
+li::marker { color: var(--accent); }
+
+a { color: var(--accent); text-underline-offset: 0.2em; }
+a:hover { color: var(--accent-strong); }
+:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
+
+/* ---------- Header and menu ---------- */
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: max(1.25rem, env(safe-area-inset-top)) var(--edge-right) 1rem var(--edge-left);
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+}
+header h1 { margin: 0; }
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    max-width: 100%;
+}
+nav ul { display: contents; }
+nav li { list-style: none; margin: 0; }
+
+nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.9rem;
+    border-bottom: 2px solid transparent;
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+}
+nav a:hover { color: var(--accent-strong); border-bottom-color: var(--line); }
+nav a.active,
+nav a[aria-current="page"] { color: var(--accent-strong); border-bottom-color: var(--accent); }
+
+.lang-switch {
+    display: inline-flex;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px;
+    background: rgb(16 18 16 / 0.7);
+}
+.lang-switch button {
+    min-width: 48px;
+    min-height: 38px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--text);
+    font: 600 0.875rem/1 system-ui, sans-serif;
+    cursor: pointer;
+}
+.lang-switch button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+
+/* ---------- Home video ---------- */
 .video-background {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
+    height: 100lvh;             /* no jump when the phone toolbar hides */
     object-fit: cover;
     z-index: -2;
+    pointer-events: none;
 }
 
-/* Header */
-header {
-    background-color: #1e1e1e;
-    padding: 15px;
-    text-align: center;
+.overlay { display: none; }
+.video-background ~ .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    height: 100lvh;
+    z-index: -1;
+    background: rgb(10 12 10 / 0.45);
+    pointer-events: none;
 }
 
-h1 {
-    color: #f1f1f1;
+.video-background ~ header { border: 0; text-shadow: 0 1px 12px rgb(0 0 0 / 0.7); }
+
+.video-background ~ main {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
 }
 
-/* Navigation */
-nav ul {
-    list-style-type: none;
-    padding: 0;
-    text-align: center;
+.intro {
+    width: 100%;
+    max-width: 40rem;
+    padding: 1.25rem;
+    background: rgb(16 18 16 / 0.78);
+    border-left: 4px solid var(--accent);
+    border-radius: var(--radius);
+}
+.intro h2 { margin-top: 0; }
+.intro p { margin: 0; }
+
+/* ---------- Page content ---------- */
+main,
+body > section {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 52rem;
+    margin: 0 auto;
+    padding: var(--gap) var(--edge-right) var(--gap) var(--edge-left);
 }
 
-nav ul li {
-    display: inline;
-    margin: 0 15px;
-}
+main > section > :first-child,
+body > section > :first-child,
+.hobby-container > h2:first-child { margin-top: 0; }
 
-nav ul li a {
-    text-decoration: none;
-    color: #ffffff;
-    font-weight: bold;
-    padding: 10px;
+.hobby-image,
+.tinkercad-container img {
+    margin: 1.25rem auto;
+    border-radius: var(--radius);
 }
-
-nav ul li a:hover {
-    color: #4CAF50;
-}
-
-/* Hobby Sections */
-.hobby-container {
-    text-align: center;
-    margin: 30px auto;
-    width: 80%;
-    background-color: #1c1c1c;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 2px 2px 10px black;
-}
-
-/* Hobby Images */
-.hobby-image {
-    max-width: 80%;
-    height: auto;
-    border-radius: 10px;
-    margin-top: 20px;
-    box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.2);
-}
-
-/* Video Embedding */
-.video-container {
-    text-align: center;
-    margin: 30px auto;
-    width: 80%;
-}
+.hobby-image { max-height: 80vh; width: auto; }
 
 .video-container iframe {
+    display: block;
     width: 100%;
-    max-width: 800px;
-    border-radius: 10px;
-    box-shadow: 2px 2px 10px black;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 1.5rem;
+    border: 0;
+    border-radius: var(--radius);
 }
 
-/* Links */
-.hyperlink {
-    color: #ff9800;
-    font-weight: bold;
+.download-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0.5rem 1.25rem;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 700;
     text-decoration: none;
 }
+.download-link:hover { background: var(--accent-strong); color: var(--bg); }
 
-.hyperlink:hover {
-    text-decoration: underline;
+/* ---------- Hobby cards ---------- */
+main:has(> section > a > img) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    align-content: start;
+    gap: var(--gap);
+    max-width: 72rem;
 }
 
+main > section:has(> a > img) {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+main > section:has(> a > img):hover { border-color: var(--accent); }
+main > section > a > img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+main > section:has(> a > img) h2 { margin: 0; font-size: 1.2rem; }
+main > section:has(> a > img) h2 a {
+    display: block;
+    padding: 0.9rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+}
+main > section:has(> a > img):focus-within { outline: 3px solid var(--accent-strong); }
 
+/* ---------- Gallery ---------- */
+.lego-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(45%, 11rem), 1fr));
+    gap: 0.6rem;
+}
+.lego-gallery img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+}
 
+.lightbox {
+    max-width: 94vw;
+    max-height: 90dvh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+.lightbox::backdrop { background: rgb(0 0 0 / 0.9); }
+.lightbox img { max-width: 94vw; max-height: 82dvh; width: auto; margin: 0 auto; }
+
+/* ---------- Projects ---------- */
+.project-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    align-content: start;
+    gap: var(--gap);
+}
+.project {
+    display: flex;
+    flex-direction: column;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+.project h2 { margin-top: 0; font-size: 1.25rem; }
+.project a {
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    padding: 1rem var(--edge-right) max(1rem, env(safe-area-inset-bottom)) var(--edge-left);
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-align: center;
+}
+footer p { margin: 0; }
+
+/* ---------- Desktop and large tablets ---------- */
+@media (min-width: 64rem) {
+    header {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding-inline: max(2rem, env(safe-area-inset-left));
+        text-align: left;
+    }
+    header h1 { font-size: 1.6rem; }
+    .video-background ~ main { justify-content: flex-start; max-width: none; padding: 3rem; }
+    .intro { padding: 2rem; }
+}
+
+/* Phones held sideways */
+@media (orientation: landscape) and (max-height: 31rem) {
+    header { flex-direction: row; flex-wrap: wrap; justify-content: space-between; padding-block: 0.5rem; }
+    header h1 { font-size: 1.25rem; }
+    .video-background ~ main { padding-block: 0.75rem; }
+    .intro { padding: 1rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    a, .project, main > section { transition: color 0.15s, border-color 0.15s; }
+}
