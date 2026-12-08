@@ -2,39 +2,46 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matei Tataru - Acasă</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title data-ro="Matei Tataru - Acasă" data-de="Matei Tataru - Startseite">Matei Tataru - Home</title>
     <link rel="stylesheet" href="style.css">
+    <script src="lang.js" defer></script>
 </head>
 <body>
 
-    <!-- Video Background -->
-    <video autoplay muted loop class="video-background">
+    <!-- Video background: 1080p on phones, full quality elsewhere -->
+    <video autoplay muted loop playsinline preload="auto" class="video-background">
+        <source src="DJIVOD2_1080p.mp4" type="video/mp4" media="(max-width: 767px), (max-height: 500px)">
         <source src="DJIVOD2.mp4" type="video/mp4">
-        Your browser does not support HTML5 video.
     </video>
 
     <!-- Overlay to make text readable -->
     <div class="overlay"></div>
 
     <header>
-        <h1>Website-ul meu personal!</h1>
+        <h1 data-ro="Website-ul meu personal!" data-de="Meine persönliche Website!">My personal website!</h1>
         <nav>
-            <a href="index.html">Acasă</a>
-            <a href="hobbies.html">Hobby-uri</a>
-            <a href="projects.html">Proiecte</a>
+            <a href="index.html" aria-current="page" data-ro="Acasă" data-de="Startseite">Home</a>
+            <a href="hobbies.html" data-ro="Hobby-uri" data-de="Hobbys">Hobbies</a>
+            <a href="projects.html" data-ro="Proiecte" data-de="Projekte">Projects</a>
         </nav>
+        <div class="lang-switch" role="group" aria-label="Language" translate="no">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="ro" aria-pressed="false">RO</button>
+            <button type="button" data-lang="de" aria-pressed="false">DE</button>
+        </div>
     </header>
 
     <main>
         <section class="intro">
-            <h2>Bun venit pe site-ul meu!</h2>
-            <p>Sunt Matei, un pasionat de Mountain Biking, drone și Speed Cubing. Pe acest site vei găsi detalii despre hobby-urile și proiectele mele.</p>
+            <h2 data-ro="Bun venit pe site-ul meu!" data-de="Willkommen auf meiner Website!">Welcome to my website!</h2>
+            <p data-ro="Sunt Matei, un pasionat de Mountain Biking, drone și Speed Cubing. Pe acest site vei găsi detalii despre hobby-urile și proiectele mele."
+               data-de="Ich bin Matei und begeistere mich für Mountainbiken, Drohnen und Speedcubing. Auf dieser Website findest du Infos über meine Hobbys und Projekte.">I'm Matei, passionate about Mountain Biking, drones and Speed Cubing. On this site you'll find details about my hobbies and projects.</p>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2025 MateiDJI</p>
+        <p>&copy; 2026 MateiDJI</p>
     </footer>
 
 </body>
