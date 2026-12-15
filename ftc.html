@@ -12,8 +12,6 @@
     <!-- Use the same stylesheet as hobbies.html -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Use the same JavaScript as hobbies.html -->
-    <script src="YOUR-EXISTING-JAVASCRIPT-PATH" defer></script>
 </head>
 
 <body>
@@ -177,6 +175,70 @@
 
     </section>
 </main>
+
+    <script>
+(function () {
+    var items = document.querySelectorAll('[data-ro]');
+    var buttons = document.querySelectorAll('.lang-switch button[data-lang]');
+
+    // Save the original English content.
+    items.forEach(function (el) {
+        el.dataset.en = el.innerHTML;
+    });
+
+    // Change the website language.
+    function setLanguage(lang) {
+        if (['en', 'ro', 'de'].indexOf(lang) === -1) {
+            lang = 'en';
+        }
+
+        items.forEach(function (el) {
+            el.innerHTML = el.dataset[lang] || el.dataset.en;
+        });
+
+        buttons.forEach(function (button) {
+            button.setAttribute(
+                'aria-pressed',
+                String(button.dataset.lang === lang)
+            );
+        });
+
+        document.documentElement.lang = lang;
+    }
+
+    // Restore the previously selected language.
+    var saved = 'en';
+
+    try {
+        saved = localStorage.getItem('lang') || 'en';
+    } catch (e) {}
+
+    setLanguage(saved);
+
+    // Activate language buttons.
+    buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            var lang = button.dataset.lang;
+
+            setLanguage(lang);
+
+            try {
+                localStorage.setItem('lang', lang);
+            } catch (e) {}
+        });
+    });
+
+    // Automatically update copyright year.
+    document.querySelectorAll('.year').forEach(function (element) {
+        element.textContent = new Date().getFullYear();
+    });
+
+})();
+</script>
+    
+</body>
+</html>
+
 
 </body>
     <footer>
