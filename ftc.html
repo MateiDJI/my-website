@@ -176,62 +176,74 @@
     </section>
 </main>
 
-    <script>
+  <script>
 (function () {
-    var items = document.querySelectorAll('[data-ro]');
-    var buttons = document.querySelectorAll('.lang-switch button[data-lang]');
 
-    // Save the original English content.
-    items.forEach(function (el) {
-        el.dataset.en = el.innerHTML;
-    });
+    function init() {
+        var items = document.querySelectorAll('[data-ro]');
+        var buttons = document.querySelectorAll('.lang-switch button[data-lang]');
 
-    // Change the website language.
-    function setLanguage(lang) {
-        if (['en', 'ro', 'de'].indexOf(lang) === -1) {
-            lang = 'en';
+        // Save the original English content.
+        items.forEach(function (el) {
+            el.dataset.en = el.innerHTML;
+        });
+
+        // Change the website language.
+        function setLanguage(lang) {
+            if (['en', 'ro', 'de'].indexOf(lang) === -1) {
+                lang = 'en';
+            }
+
+            items.forEach(function (el) {
+                el.innerHTML = el.dataset[lang] || el.dataset.en;
+            });
+
+            buttons.forEach(function (button) {
+                button.setAttribute(
+                    'aria-pressed',
+                    String(button.dataset.lang === lang)
+                );
+            });
+
+            document.documentElement.lang = lang;
         }
 
-        items.forEach(function (el) {
-            el.innerHTML = el.dataset[lang] || el.dataset.en;
-        });
+        // Restore the previously selected language.
+        var saved = 'en';
 
+        try {
+            saved = localStorage.getItem('lang') || 'en';
+        } catch (e) {}
+
+        setLanguage(saved);
+
+        // Activate language buttons.
         buttons.forEach(function (button) {
-            button.setAttribute(
-                'aria-pressed',
-                String(button.dataset.lang === lang)
-            );
+            button.addEventListener('click', function () {
+                var lang = button.dataset.lang;
+
+                setLanguage(lang);
+
+                try {
+                    localStorage.setItem('lang', lang);
+                } catch (e) {}
+            });
         });
 
-        document.documentElement.lang = lang;
+        // Automatically update the copyright year.
+        var currentYear = new Date().getFullYear();
+
+        document.querySelectorAll('.year').forEach(function (element) {
+            element.textContent = currentYear;
+        });
     }
 
-    // Restore the previously selected language.
-    var saved = 'en';
-
-    try {
-        saved = localStorage.getItem('lang') || 'en';
-    } catch (e) {}
-
-    setLanguage(saved);
-
-    // Activate language buttons.
-    buttons.forEach(function (button) {
-        button.addEventListener('click', function () {
-            var lang = button.dataset.lang;
-
-            setLanguage(lang);
-
-            try {
-                localStorage.setItem('lang', lang);
-            } catch (e) {}
-        });
-    });
-
-    // Automatically update copyright year.
-    document.querySelectorAll('.year').forEach(function (element) {
-        element.textContent = new Date().getFullYear();
-    });
+    // Wait until the entire HTML document has been parsed.
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init, { once: true });
+    } else {
+        init();
+    }
 
 })();
 </script>
